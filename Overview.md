@@ -6,6 +6,8 @@ The current default security enhanced policy used on Fedora systems is called **
 
 Targeted policy is a key component for a process isolation and offers various ways to get advanced isolations of processes. In the current one of the most common use is multi-tenancy. This way of a process isolation is used in sVirt, OpenShift, SELinux Sandbox, Containers where we have multiple instances of the same application with the same SELinux process domains but on different levels - [Multi-Category Security](http://selinuxproject.org/page/NB_MLS). It significantly reduces the number of communications channels between applications on such system. We end up with a basic system providing multi-tenant environments and with multiple services embossed like one service from a policy point of view. With this concept we are backing away from fine-grained policy for most applications. Things like e.g. MySQL, Postfix always come as the same service to be confined by the same SELinux process domain on different levels.
 
+Security policy requirements of these systems are totally different against traditional server or workstation platforms. A process isolation view is greatly simplified and a **new security policy** is smaller and simple. If we compare it with Targeted policy where we have over hundred thousand rules and almost one thousand SELinux process domains, we are able to reach **80-90% reduction** of policy rules and **90-95%** reduction of SELinux process domains. As a consequence a size of policy is also **significantly smaller**. Such policy takes up less system resources, is easier to read and understand.
+
 ... in progress ....
 
 ## Benefits
