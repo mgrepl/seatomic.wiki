@@ -38,6 +38,7 @@ Just a note:
 ## Design philosophy
 
 Key principles:
+ * minimized system to systemd/journald/kernel/sshd/sssd/docker/virt
  * [In discussion](https://github.com/mgrepl/seatomic/issues/1)
 
 ## Use Cases
