@@ -4,7 +4,7 @@ Seatomic is a lightweight security enhanced policy for Fedora Atomic Hosts that 
 
 ## Status
 
-Design documented. Ongoing conversion about  policy design, architecture.
+This is a design document. Ongoing conversion about  policy design, architecture.
 
 ## Motivation
 
