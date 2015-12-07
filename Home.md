@@ -37,6 +37,9 @@ Just a note:
 
 ## Design philosophy
 
+Key principles:
+ * [In discussion](https://github.com/mgrepl/seatomic/issues/1)
+
 ## Use Cases
 
 ## Architecture
