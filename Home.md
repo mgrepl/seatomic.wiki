@@ -17,6 +17,11 @@ Security policy requirements of these systems are totally different against trad
 
 ## Goals and Benefits
 
+Just a note:
+
+* https://bugzilla.redhat.com/show_bug.cgi?id=1197553
+* https://bugzilla.redhat.com/show_bug.cgi?id=1265406
+
 ## Design philosophy
 
 ## Use Cases
