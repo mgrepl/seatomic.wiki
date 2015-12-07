@@ -4,7 +4,7 @@ Seatomic is a lightweight security enhanced policy for Fedora Atomic Hosts that 
 
 ## Status
 
-Design documented. Ongoing conversion about  policy desing, architecture.
+Design documented. Ongoing conversion about  policy design, architecture.
 
 ## Purpose
 Security Enhanced Linux was primarily intended for Linux servers to bring additional security based on fine-grained policy for most server applications. This policy defined rules for controlling communications paths between these server applications and provided a process isolation to mitigate attacks via privilege escalation. During that time applications have been developed multiple ways to communicate as well as multiple places to be installed. The policy was extended to reflect all these communications paths and became much more complex. 
@@ -15,4 +15,10 @@ Targeted policy is a key component for a process isolation and offers various wa
 
 Security policy requirements of these systems are totally different against traditional server or workstation platforms. A process isolation view is greatly simplified and a **new security policy** is smaller and simple. If we compare it with Targeted policy where we have over hundred thousand rules and almost one thousand SELinux process domains, we are able to reach **80-90% reduction** of policy rules and **90-95%** reduction of SELinux process domains. As a consequence a size of policy is also **significantly smaller**. Such policy takes up less system resources, is easier to read and understand.
 
-## Benefits
+## Goals and Benefits
+
+## Design philosophy
+
+## Use Cases
+
+## Architecture
