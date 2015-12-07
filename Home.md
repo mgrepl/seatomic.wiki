@@ -27,6 +27,8 @@ These requiremente are not accomplished by any existing security policy based on
 
 ## Goals and Benefits
 
+The goal of seatomic is provide a new security policy for Fedora Atomic Hosts.
+
 Just a note:
 
 * https://bugzilla.redhat.com/show_bug.cgi?id=1197553
