@@ -15,6 +15,16 @@ Targeted policy is a key component for a process isolation and offers various wa
 
 Security policy requirements of these systems are totally different against traditional server or workstation platforms. A process isolation view is greatly simplified and a **new security policy** is smaller and simple. If we compare it with Targeted policy where we have over hundred thousand rules and almost one thousand SELinux process domains, we are able to reach **80-90% reduction** of policy rules and **90-95%** reduction of SELinux process domains. As a consequence a size of policy is also **significantly smaller**. Such policy takes up less system resources, is easier to read and understand.
 
+[Fedora Atomic Host](http://www.projectatomic.io/docs/introduction/)  is such example of this platform. It is a lightweight operating system containing base core system components to provide a minimal and an effective environment to run applications in Docker containers. All communication channels are minimized on these core components and intended applications runs in containers. 
+
+The security policy for Atomic platform requires 
+
+ * minimal policy with very well defined security concepts reflecting these limited communication channels
+
+* flexible policy to provide variable options how to enhanced process isolation given to containers
+
+These requiremente are not accomplished by any existing security policy based on SELinux and certainly not by the default Fedora Targeted policy.
+
 ## Goals and Benefits
 
 Just a note:
