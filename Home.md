@@ -26,14 +26,61 @@ The security policy for Atomic platform requires
 
 These requiremente are not accomplished by any existing security policy based on SELinux and certainly not by the default Fedora Targeted policy.
 
+Bugs:
+
+* https://bugzilla.redhat.com/show_bug.cgi?id=1197553
+* https://bugzilla.redhat.com/show_bug.cgi?id=1265406
+* https://bugzilla.redhat.com/show_bug.cgi?id=1290659
+
 ## Goals and Benefits
 
 The goal of seatomic is provide a new security policy for Fedora Atomic Hosts.
 
-Just a note:
+* lightweight Security Enhanced Linux policy
+ * reduction of process security types for Atomic Host services
+ * reduction of file security types for Atomic Host directory structure
+ * reduction of security policy rules
 
-* https://bugzilla.redhat.com/show_bug.cgi?id=1197553
-* https://bugzilla.redhat.com/show_bug.cgi?id=1265406
+```
+$ sestatus
+Loaded policy name:             targeted
+$ seinfo
+Types:            4665 
+Allow:          100393
+```
+
+```
+$ sestatus
+Loaded policy name:             atomic
+$ seinfo
+Types:            1730 
+Allow:          26914
+```
+
+* performance improvements
+ * **50-60%** speed up for policy load, rebuild policy, loading own custom policy
+
+```
+$ sestatus
+Loaded policy name:             targeted
+# time semodule -B
+real 0m8.618s
+user 0m6.894s
+sys 0m1.173s
+```
+
+```
+$ sestatus
+Loaded policy name:             atomic
+# time semodule -B
+real 0m3.685s
+user 0m2.805s
+sys 0m0.853s
+```
+        
+We use a new selinux-policy-atomic package providing _Atomic_ security policy derived from _Targeted_ policy but built only with a limited set of modules needed for Atomic. _.pp_ High Level Language (HLL) files are still used and without a changed concept. 
+
+**_With seatomic we will bring a new concept and we will achieve greater reductions of security types, rules and higher speed-up of policy operations than we reach with selinux-policy-atomic._**
 
 ## Design philosophy
 
