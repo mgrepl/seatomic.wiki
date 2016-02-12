@@ -2,4 +2,4 @@
 
 [**About**](About)
  * [Motivation](Motivation)
- * [Benefits](Benefits)
+ * [Goals and Benefits](Benefits)
