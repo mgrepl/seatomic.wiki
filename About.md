@@ -1,86 +1,63 @@
 ## Motivation
+Security Enhanced Atomic Policy - seatomic is a lightweight SELinux policy used for Fedora, Red Hat Enterprise Linux or the Centos Atomic Hosts. Atomic Host is a lightweight, immutable platform, designed with the sole purpose of running containerized applications.
 
-Security Enhanced Linux was primarily intended for Linux servers to bring additional security based on fine-grained policy for most server applications. This policy defined rules for controlling communications paths between these server applications and provided a process isolation to mitigate attacks via privilege escalation. During that time applications have been developed multiple ways to communicate as well as multiple places to be installed. The policy was extended to reflect all these communications paths and became much more complex. 
+### Why?
 
-The current default security enhanced policy used on Fedora systems is called **Targeted** policy. This policy is enabled by default. It contains _100137_ allow rules to cover all intended communications channels and provide _805_ SELinux process domains. This complexity involved a checking of policy - **less integrity**, the policy **is a larger** on the disk and takes up **more system system resources**.
+With the current SELinux Targeted policy on Atomic Hosts, we identify the following issues
 
-Targeted policy is a key component for a process isolation and offers various ways to get advanced isolations of processes. In the current one of the most common use is multi-tenancy. This way of a process isolation is used in sVirt, OpenShift, SELinux Sandbox, Containers where we have multiple instances of the same application with the same SELinux process domains but on different levels - [Multi-Category Security](http://selinuxproject.org/page/NB_MLS). It significantly reduces the number of communications channels between applications on such system. We end up with a basic system providing multi-tenant environments and with multiple services embossed like one service from a policy point of view. With this concept we are backing away from fine-grained policy for most applications. Things like e.g. MySQL, Postfix always come as the same service to be confined by the same SELinux process domain on different levels.
+**_As an Atomic User, I expect I am able to do atomic upgrades on my Atomic Hosts without any SELinux issues._**
 
-Security policy requirements of these systems are totally different against traditional server or workstation platforms. A process isolation view is greatly simplified and a **new security policy** is smaller and simple. If we compare it with Targeted policy where we have over hundred thousand rules and almost one thousand SELinux process domains, we are able to reach **80-90% reduction** of policy **rules** and **90-95% reduction** of SELinux process **domains**. As a consequence a size of policy is also **significantly smaller**. Such policy takes up less system resources, is easier to read and understand.
+We mention _"unknown types"_ scenario as a result of broken Atomic Host upgrades. It happens if a new policy that adds types is downloaded as a part of an updated tree commit but the old policy is still used. It mostly happens due to a complexity of the current SELinux Fedora/RHEL policies which needs to reflect all Fedora/RHEL workstation/server platform requirements and is updated very often.
 
-[Fedora Atomic Host](http://www.projectatomic.io/docs/introduction/)  is such example of this platform. It is a lightweight operating system containing base core system components to provide a minimal and an effective environment to run applications in Docker containers. All communication channels are minimized on these core components and intended applications runs in containers. 
+This is a **complex policy** vs. a l**ightweight policy**, reflecting real requirements of Atomic Host platform - containers and services around containers.
 
-The security policy for Atomic platform requires 
+ * https://bugzilla.redhat.com/show_bug.cgi?id=1309075
+ * https://bugzilla.redhat.com/show_bug.cgi?id=1197553
+ * https://bugzilla.redhat.com/show_bug.cgi?id=1265406
 
- * minimal policy with very well defined security concepts reflecting these limited communication channels
+**_As a container user I am missing an easy way how to write SELinux policy for my container._**
 
-* flexible policy to provide variable options how to enhanced process isolation given to containers
+Either I need to use the default types provided by the policy or I need to create the policy from the scratch which requires deeper SELinux knowledge.
 
-These requiremente are not accomplished by any existing security policy based on SELinux and certainly not by the default Fedora Targeted policy.
+**_As a Atomic user I would like to do factory reset so that I can roll back my security policy changes and get back a default system setup._**
 
-Bugs:
+System defaults and admin customizations are separated and only admin customizations are deleted. With the current SELinux userspace, all SELinux Targeted policy defaults are located in /var/lib/selinux together with admin customizations. If a factory reset happens then both defaults and customizations are deleted instead of defaults only.
 
-* https://bugzilla.redhat.com/show_bug.cgi?id=1197553
-* https://bugzilla.redhat.com/show_bug.cgi?id=1265406
-* https://bugzilla.redhat.com/show_bug.cgi?id=1290659
+ * https://bugzilla.redhat.com/show_bug.cgi?id=1290659
 
-## Goals and Benefits
+### What?
 
-The goal of seatomic is provide a new security policy for Fedora Atomic Hosts.
+By seatomic, **the first and the second** stories will be **addressed** and seatomic will help with the second issue where we will minimize choices to make customizations.
 
-* lightweight Security Enhanced Linux policy
- * reduction of process security types for Atomic Host services
- * reduction of file security types for Atomic Host directory structure
- * reduction of security policy rules
+### How?
 
-```
-$ sestatus
-Loaded policy name:             targeted
-$ seinfo
-Types:            4665 
-Allow:          100393
-```
+A new lightweight policy will 
 
-```
-$ sestatus
-Loaded policy name:             atomic
-$ seinfo
-Types:            1730 
-Allow:          26914
-```
+1. reduce process/file types
+2. reduce policy rules
+3. reduce booleans
+4. provide basic set of rules for custom container policies
+
+## Goals and Benefitfs
+
+### Goals
+
+The goal of seatomic is provide
+
+ * new **lightweight security policy** written in CIL for Fedora Atomic Hosts enabling atomic upgrades on Atomic Hosts 
+ * easy **way to deploy a policy for your containers**.
+
+### Benefits
 
 * performance improvements
  * **50-60%** speed up for policy load, rebuild policy, loading own custom policy
 
-```
-$ sestatus
-Loaded policy name:             targeted
-# time semodule -B
-real 0m8.618s
-user 0m6.894s
-sys 0m1.173s
-```
-
-```
-$ sestatus
-Loaded policy name:             atomic
-# time semodule -B
-real 0m3.685s
-user 0m2.805s
-sys 0m0.853s
-```
-        
-We use a new selinux-policy-atomic package providing _Atomic_ security policy derived from _Targeted_ policy but built only with a limited set of modules needed for Atomic. _.pp_ High Level Language (HLL) files are still used and without a changed concept. 
-
-**_With seatomic we will bring a new concept and we will achieve greater reductions of security types, rules and higher speed-up of policy operations than we reach with selinux-policy-atomic._**
-
 ## Design philosophy
 
 Key principles:
- * minimized system to systemd/journald/kernel/sshd/sssd/docker/virt
+ * minimized system to the core services - systemd/journald/kernel/sshd/sssd
+ * services around containers - docker/virt
+ * provide default containers types and set of basic rules for custom containers policies
+ * reduced communication channels on Atomic Hosts and between containers
  * [In discussion](https://github.com/mgrepl/seatomic/issues/1)
-
-## Use Cases
-
-## Architecture
 
