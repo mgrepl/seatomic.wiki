@@ -1,5 +1,4 @@
 ## Motivation
-Security Enhanced Atomic Policy - seatomic is a lightweight SELinux policy used for Fedora, Red Hat Enterprise Linux or the Centos Atomic Hosts. Atomic Host is a lightweight, immutable platform, designed with the sole purpose of running containerized applications.
 
 ### Why?
 
