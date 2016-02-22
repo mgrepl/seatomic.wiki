@@ -2,4 +2,8 @@
 
 [**About**](About)
  * Motivation
+  * Why?
+  * What?
+  * How?
  * Goals and Benefits
+ * Design philosophy
