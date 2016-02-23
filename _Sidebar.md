@@ -5,6 +5,7 @@
   * Why?
   * What?
   * How?
+ * Goals and Benefits
  * Deliverables
  * Team
  * Design philosophy
