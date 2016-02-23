@@ -29,13 +29,20 @@
  * Update configurations files based on the updated Design
  * Create the base policy files seatomic/base
  * Document and visualize seatomic/base 
+ * Start to test it with Atomic - Atomic images with selinux-policy-atomic.rpm
+  * Instructions how to create Atomic images by @atomic team
+  * Feedback from @atomic team
  * RPM builds for selinux-policy-atomic.rpm based on seatomic/base
-
+ 
 **4. Create seatomic policies.**
  * Transform existing policies for non-base services
  * Create a new set of needed non-base policies written in CIL
   * containers subsets
+ * Testing with Atomic - updated Atomic images
+  * Heads-up on @atomic maling list
+  * Feedback from @atomic team
  * Document and visualize seatomic/contrib
+
 
 **5. seatomic policy shipped by Atomic.**
  * Convert seatomic upstream github for @atomic
