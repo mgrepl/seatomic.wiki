@@ -51,15 +51,16 @@ The goal of seatomic is provide
 * performance improvements
  * **50-60%** speed up for policy load, rebuild policy, loading own custom policy
 
+* created documentation with CIL practices
+ 
 ## Deliverables
 
 Fedora 25 - selinux-policy-atomic.rpm
 
 ## Team
 
-SELinux team
-Atomic team
-Containers team
+* SELinux team
+* Atomic team
 
 ## Design philosophy
 
