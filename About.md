@@ -51,6 +51,16 @@ The goal of seatomic is provide
 * performance improvements
  * **50-60%** speed up for policy load, rebuild policy, loading own custom policy
 
+## Deliverables
+
+Fedora 25 - selinux-policy-atomic.rpm
+
+## Team
+
+SELinux team
+Atomic team
+Containers team
+
 ## Design philosophy
 
 Key principles:
@@ -59,4 +69,4 @@ Key principles:
  * provide default containers types and set of basic rules for custom containers policies
  * reduced communication channels on Atomic Hosts and between containers
  * [In discussion](https://github.com/mgrepl/seatomic/issues/1)
-
+ * [In roadmap](https://github.com/mgrepl/seatomic/Roadmap)
