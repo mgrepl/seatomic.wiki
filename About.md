@@ -4,7 +4,7 @@
 
 With the current SELinux Targeted policy on Atomic Hosts, we identify the following issues
 
-**_As an Atomic User, I expect I am able to do atomic upgrades on my Atomic Hosts without any SELinux issues._**
+**_As an Atomic User, I expect that atomic upgrades on my Atomic Hosts are not failing because of SELiunx policy issues._**
 
 We mention _"unknown types"_ scenario as a result of broken Atomic Host upgrades. It happens if a new policy that adds types is downloaded as a part of an updated tree commit but the old policy is still used. It mostly happens due to a complexity of the current SELinux Fedora/RHEL policies which needs to reflect all Fedora/RHEL workstation/server platform requirements and is updated very often.
 
