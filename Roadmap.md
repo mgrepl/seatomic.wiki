@@ -22,7 +22,7 @@
  * Identify all needed policy configuration files
  * Identify all needed communication channels, possible updates for constrain and mcs policy files
  * Document all needed basic process/files types and contexts
- * Review it with SELinux upstream folks
+ * Review it with SELinux upstream folks and with Atomic folks
  * Update Design philosophy
 
 **3. Apply consulted and reviewed design in the base configuration seatomic policy files.**
