@@ -26,7 +26,7 @@ System defaults and admin customizations are separated and only admin customizat
 
 ### What?
 
-By seatomic, **the first and the second** stories will be **addressed** and seatomic will help with the second issue where we will minimize choices to make customizations.
+By seatomic, **the first and the second** stories will be **addressed** and seatomic will help with the third story where we will minimize choices to make customizations.
 
 ### How?
 
