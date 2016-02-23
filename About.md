@@ -8,6 +8,10 @@ With the current SELinux Targeted policy on Atomic Hosts, we identify the follow
 
 We mention _"unknown types"_ scenario as a result of broken Atomic Host upgrades. It happens if a new policy that adds types is downloaded as a part of an updated tree commit but the old policy is still used. It mostly happens due to a complexity of the current SELinux Fedora/RHEL policies which needs to reflect all Fedora/RHEL workstation/server platform requirements and is updated very often.
 
+**_NO_NEW_PRIVS to docker_**
+
+...needs to be completed
+
 This is a **complex policy** vs. a **lightweight policy**, reflecting real requirements of Atomic Host platform - containers and services around containers.
 
  * https://bugzilla.redhat.com/show_bug.cgi?id=1309075
