@@ -1,11 +1,11 @@
 ## Action items
 
-1. Update seatomic Motivation wiki page (_in progress_)
+1. Update seatomic Motivation wiki page (_done_)
 2. Describe needs for SELinux userspace changes and create a branch on https://github.com/fedora-selinux/selinux with TODOS
  * research for splitting of defaults and customizations 
  * consult with usptream this research 
  * find a way how and when to rebuild the policy on Atomic Hosts to apply customizations
-3. Create a roadmap for seatomic (_in progress_)
+3. Create a roadmap for seatomic (_done_)
 
 ## Roadmap
 
