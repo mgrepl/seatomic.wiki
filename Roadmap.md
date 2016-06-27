@@ -9,7 +9,7 @@
 
 ## Roadmap
 
-**1. Presentation with a purpose, benefits and possible issues.
+**1. Presentation with a purpose, benefits and possible issues.**
 
 **2. The basic minimal policy written in CIL.**
  * Generate kernel's minimal policy using scripts/selinux/mdp
