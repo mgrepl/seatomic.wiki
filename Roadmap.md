@@ -9,7 +9,9 @@
 
 ## Roadmap
 
-**1. The basic minimal policy written in CIL.**
+**1. Presentation with a purpose, benefits and possible issues.
+
+**2. The basic minimal policy written in CIL.**
  * Generate kernel's minimal policy using scripts/selinux/mdp
  * Implement fixes for the script to apply CIL policy language
  * Create a seatomic policy directory structure
@@ -18,14 +20,14 @@
    * COPR repo
    * selinux-policy-base-CIL.rpm
 
-**2. Consult findings from the basic minimal policy and review of design.**
+**3. Consult findings from the basic minimal policy and review of design.**
  * Identify all needed policy configuration files
  * Identify all needed communication channels, possible updates for constrain and mcs policy files
  * Document all needed basic process/files types and contexts
  * Review it with SELinux upstream folks and with Atomic folks
  * Update Design philosophy
 
-**3. Apply consulted and reviewed design in the base configuration seatomic policy files.**
+**4. Apply consulted and reviewed design in the base configuration seatomic policy files.**
  * Update configurations files based on the updated Design
  * Create the base policy files seatomic/base
  * Document and visualize seatomic/base 
@@ -34,7 +36,7 @@
   * Feedback from @atomic team
  * RPM builds for selinux-policy-atomic.rpm based on seatomic/base
  
-**4. Create seatomic policies.**
+**5. Create seatomic policies.**
  * Transform existing policies for non-base services
  * Create a new set of needed non-base policies written in CIL
   * containers subsets
@@ -44,12 +46,12 @@
  * Document and visualize seatomic/contrib
 
 
-**5. seatomic policy shipped by Atomic.**
+**6. seatomic policy shipped by Atomic.**
  * Convert seatomic upstream github for @atomic
  * Provide a selinux-policy-atomic spec file for @atomic
  * Cooperate with Atomic team on release of the policy
 
-**6. Publicity**
+**7. Publicity**
  * Updated https://github.com/mgrepl/seatomic/wiki/Documentation
  * Demos - best practises, how to use CIL
  * Presentation on Flock, ...
